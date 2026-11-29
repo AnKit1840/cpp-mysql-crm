@@ -2,9 +2,6 @@
 
 using namespace std;
 
-unique_ptr<DatabaseManager> DatabaseManager::instance = nullptr;
-mutex DatabaseManager::instanceMutex;
-
 DatabaseManager::DatabaseManager() : conn(nullptr), inTransaction(false) {}
 
 DatabaseManager::~DatabaseManager() {
@@ -12,11 +9,8 @@ DatabaseManager::~DatabaseManager() {
 }
 
 DatabaseManager& DatabaseManager::getInstance() {
-    lock_guard<mutex> lock(instanceMutex);
-    if (!instance) {
-        instance.reset(new DatabaseManager());
-    }
-    return *instance;
+    static DatabaseManager instance;
+    return instance;
 }
 
 bool DatabaseManager::connect(const DatabaseConfig& cfg) {

@@ -1,6 +1,6 @@
 # Customer Relationship Management (CRM) System
 
-A console-based **Customer Relationship Management (CRM) System** written in **C++17** with a **MySQL 8.0** backend. It uses a three-layer architecture (UI, Services, Repositories), ACID transactions for order processing, and dual queues (`std::priority_queue` + `std::queue`) for support ticket triage.
+A console-based **Customer Relationship Management (CRM) System** written in **C++17** with a **MySQL 8.0** backend. It uses a three-layer architecture (UI, Services, Repositories), ACID transactions for order processing, and dual queues (`priority_queue` + `queue`) for support ticket triage.
 
 ---
 

@@ -3,9 +3,7 @@
 
 #include <string>
 #include <vector>
-#include <memory>
 #include <stdexcept>
-#include <mutex>
 #include <iostream>
 #include <mysql.h>
 #include "ConfigLoader.hpp"
@@ -19,11 +17,11 @@
 // re-opens the std namespace issue in this header's scope).
 
 /**
- * @brief Thread-safe Singleton Database Manager wrapping MySQL C API with modern C++ RAII.
+ * @brief Meyers' Singleton Database Manager wrapping MySQL C API with modern C++ RAII.
  * Demonstrates:
- * - Singleton Design Pattern (centralized connection access)
+ * - Singleton Design Pattern (centralized connection access, C++11+ thread-safe static init)
  * - RAII (Resource Acquisition Is Initialization for MYSQL handles and transactions)
- * - Exception Safety (SQLException thrown on database failures)
+ * - Exception Safety (DatabaseException thrown on database failures)
  * - ACID Transactions (explicit beginTransaction, commit, rollback)
  */
 class DatabaseException : public std::runtime_error {
@@ -33,9 +31,6 @@ public:
 
 class DatabaseManager {
 private:
-    static std::unique_ptr<DatabaseManager> instance;
-    static std::mutex instanceMutex;
-
     MYSQL* conn;
     bool inTransaction;
     DatabaseConfig config;
